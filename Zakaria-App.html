@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Zakaria App</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --soft: #f1f5f9;
+      --text: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-hover: #1e40af;
+      --success: #15803d;
+      --whatsapp: #16a34a;
+      --danger: #dc2626;
+      --border: #cbd5e1;
+      --font-body: "IBM Plex Sans Arabic", "Cairo", Tahoma, Arial, sans-serif;
+      --font-heading: "Cairo", "IBM Plex Sans Arabic", Tahoma, Arial, sans-serif;
+    }
+    * {
+      box-sizing: border-box;
+      font-family: var(--font-body);
+    }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      padding: 16px;
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-heading);
+      color: var(--text);
+      letter-spacing: -0.01em;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+    h3 {
+      margin: 0 0 12px;
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.4;
+    }
+    .container { max-width: 780px; margin: 0 auto; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+    }
+    .row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+    .row:last-child { margin-bottom: 0; }
+    input, select, button {
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 14.5px;
+      line-height: 1.45;
+    }
+    input, select {
+      flex: 1;
+      min-width: 140px;
+      background: #ffffff;
+      color: var(--text);
+      font-weight: 500;
+    }
+    button {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      font-family: var(--font-heading);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: var(--primary-hover); }
+    .btn-green { background: var(--success); }
+    .btn-wa { background: var(--whatsapp); padding: 7px 11px; font-size: 12.5px; }
+    .btn-sms { background: #0284c7; padding: 7px 11px; font-size: 12.5px; }
+    .btn-ledger { background: #334155; padding: 7px 11px; font-size: 12.5px; }
+    .btn-gray { background: #475569; }
+    .btn-red { background: var(--danger); padding: 7px 11px; font-size: 12.5px; }
+    .stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .stat-box {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+    }
+    .stat-box span { display: block; font-size: 12.5px; color: var(--muted); font-weight: 500; }
+    .stat-box strong {
+      font-family: var(--font-heading);
+      font-size: 21px;
+      font-weight: 800;
+      margin-top: 4px;
+      display: block;
+    }
+    .item {
+      background: var(--soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+    .item-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .item-top strong {
+      font-family: var(--font-heading);
+      font-size: 15.5px;
+      font-weight: 700;
+    }
+    .item-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+    }
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      background: #ffffff;
+    }
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 10px;
+      text-align: right;
+    }
+    th {
+      background: var(--soft);
+      font-family: var(--font-heading);
+      font-weight: 700;
+    }
+    .type-add { color: var(--danger); font-weight: 700; }
+    .type-pay { color: var(--success); font-weight: 700; }
+    .note { color: var(--muted); font-size: 13px; margin-top: 5px; font-weight: 400; }
+    .bal-debt { color: var(--danger); font-family: var(--font-heading); font-weight: 800; font-size: 16.5px; }
+    .bal-clear { color: var(--success); font-family: var(--font-heading); font-weight: 800; font-size: 16.5px; }
+    .app-brand { direction: ltr; unicode-bidi: isolate; font-family: var(--font-heading); font-weight: 800; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة القفل الاختياري -->
+    <div id="gateBox" class="card" style="display: block;">
+      <h2>تطبيق <span class="app-brand">Zakaria App</span></h2>
+      <p class="note">رمز المرور اختياري (6 أحرف أو أرقام فأكثر)، أو يمكنك المتابعة مباشرة بدون قفل.</p>
+      <div class="row">
+        <input type="password" id="passInput" placeholder="رمز المرور (اختياري - 6 أحرف فأكثر)" />
+        <button type="button" id="unlockBtn">دخول برمز</button>
+      </div>
+      <button type="button" id="skipBtn" class="btn-gray">المتابعة بدون قفل</button>
+      <div id="statusMsg" class="note"></div>
+    </div>
+
+    <!-- الواجهة الرئيسية -->
+    <div id="mainBox" style="display: none;">
+      <div class="card">
+        <div class="row" style="justify-content: space-between; align-items: center;">
+          <div>
+            <h2 style="margin:0;">تطبيق <span class="app-brand">Zakaria App</span></h2>
+            <div id="modeText" class="note">الوضع: بدون قفل</div>
+          </div>
+          <button type="button" id="backLockBtn" class="btn-gray">شاشة القفل</button>
+        </div>
+        <div class="row" style="margin-top: 10px;">
+          <input type="text" id="creditorName" placeholder="اسم صاحب الدين (يظهر في رسالة كشف الحساب)" />
+          <button type="button" id="saveCreditorBtn" class="btn-gray">حفظ الاسم</button>
+        </div>
+        <div class="stats" style="margin-top: 12px;">
+          <div class="stat-box">
+            <span>إجمالي الديون المستحقة</span>
+            <strong id="totalDebt" style="color: var(--danger);">0</strong>
+          </div>
+          <div class="stat-box">
+            <span>عدد الزبائن</span>
+            <strong id="custCount" style="color: var(--primary);">0</strong>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>إضافة زبون جديد</h3>
+        <div class="row">
+          <input type="text" id="cName" placeholder="اسم الزبون" />
+          <input type="tel" id="cPhone" placeholder="رقم الاتصال (مثال: 777123456 أو 967777123456)" />
+        </div>
+        <div class="row">
+          <input type="number" id="cBal" placeholder="دين ابتدائي (اختياري)" step="any" />
+          <input type="text" id="cNote" placeholder="ملاحظة (اختياري: سبب الدين أو تفاصيل)" />
+        </div>
+        <div class="row">
+          <button type="button" id="addCustBtn">إضافة زبون</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>تسجيل حركة مالية</h3>
+        <div class="row">
+          <select id="cSelect"><option value="">اختر الزبون</option></select>
+          <select id="tType">
+            <option value="add">إضافة دين (+)</option>
+            <option value="pay">تسديد دفعة (-)</option>
+          </select>
+          <input type="number" id="tAmt" placeholder="المبلغ" step="any" />
+        </div>
+        <div class="row">
+          <input type="text" id="tNote" placeholder="ملاحظة (مثال: بضاعة، دفعة نقدية)" />
+          <button type="button" id="addTxBtn" class="btn-green">حفظ الحركة</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>النسخ الاحتياطي</h3>
+        <div class="row">
+          <button type="button" id="exportBtn" class="btn-gray">تصدير نسخة JSON</button>
+          <button type="button" id="importBtn" class="btn-gray">استيراد نسخة JSON</button>
+          <input type="file" id="importFile" class="hidden" accept=".json,application/json" />
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>قائمة الزبائن</h3>
+        <div class="row">
+          <input type="search" id="searchInput" placeholder="ابحث باسم الزبون أو رقم الاتصال..." />
+        </div>
+        <div id="cList"></div>
+      </div>
+    </div>
+
+    <!-- شاشة تفاصيل الحساب والجدول (تظهر فقط عند الضغط على زر كشف الحساب) -->
+    <div id="ledgerBox" class="card" style="display: none;">
+      <div class="row" style="justify-content: space-between; align-items: center;">
+        <div>
+          <h2 id="ledgerTitle" style="margin:0;">تفاصيل الحساب</h2>
+          <div id="ledgerSub" class="note"></div>
+        </div>
+        <button type="button" id="backToMainBtn" class="btn-gray">العودة للقائمة</button>
+      </div>
+
+      <div class="row" style="margin-top: 10px;">
+        <button type="button" id="ledgerWaBtn" class="btn-wa" style="padding: 10px 12px; font-size: 13px;">إرسال الكشف واتساب</button>
+        <button type="button" id="ledgerSmsBtn" class="btn-sms" style="padding: 10px 12px; font-size: 13px;">إرسال الكشف SMS</button>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>النوع</th>
+              <th>المبلغ</th>
+              <th>البيان / الملاحظة</th>
+              <th>التاريخ</th>
+            </tr>
+          </thead>
+          <tbody id="ledgerRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var KEY = "zakaria_app_white_v4_data";
+      var PASS_KEY = "zakaria_app_white_v4_pass";
+      var data = { creditorName: "", customers: [] };
+      var activeLedgerCustomerId = null;
+
+      function safeGetStorage(k) {
+        try {
+          return window.localStorage ? window.localStorage.getItem(k) : null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function safeSetStorage(k, v) {
+        try {
+          if (window.localStorage) window.localStorage.setItem(k, v);
+        } catch (e) {}
+      }
+
+      try {
+        var rawSaved = safeGetStorage(KEY);
+        if (rawSaved) {
+          var saved = JSON.parse(rawSaved);
+          if (saved && Array.isArray(saved.customers)) {
+            data = {
+              creditorName: String(saved.creditorName || ""),
+              customers: saved.customers
+            };
+            for (var i = 0; i < data.customers.length; i++) {
+              if (!Array.isArray(data.customers[i].entries)) {
+                data.customers[i].entries = [];
+              }
+            }
+          }
+        }
+      } catch (e) {}
+
+      var creditorInput = document.getElementById("creditorName");
+      if (creditorInput) creditorInput.value = data.creditorName || "";
+
+      function msg(text) {
+        var el = document.getElementById("statusMsg");
+        if (el) el.textContent = text || "";
+      }
+
+      function save() {
+        safeSetStorage(KEY, JSON.stringify(data));
+        render();
+        if (activeLedgerCustomerId) {
+          renderLedger(activeLedgerCustomerId);
+        }
+      }
+
+      function formatNow() {
+        var d = new Date();
+        return d.toLocaleDateString("ar-EG") + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" });
+      }
+
+      function findCustomer(id) {
+        for (var i = 0; i < data.customers.length; i++) {
+          if (data.customers[i].id === id) return data.customers[i];
+        }
+        return null;
+      }
+
+      function setViews(gateDisp, mainDisp, ledgerDisp) {
+        var g = document.getElementById("gateBox");
+        var m = document.getElementById("mainBox");
+        var l = document.getElementById("ledgerBox");
+        if (g) g.style.display = gateDisp;
+        if (m) m.style.display = mainDisp;
+        if (l) l.style.display = ledgerDisp;
+      }
+
+      function openMain(label) {
+        activeLedgerCustomerId = null;
+        setViews("none", "block", "none");
+        var cInput = document.getElementById("creditorName");
+        if (cInput) cInput.value = data.creditorName || "";
+        if (label) {
+          var modeEl = document.getElementById("modeText");
+          if (modeEl) modeEl.textContent = label;
+        }
+        msg("");
+        try {
+          render();
+        } catch (e) {}
+      }
+
+      function openGate() {
+        activeLedgerCustomerId = null;
+        setViews("block", "none", "none");
+        var pInput = document.getElementById("passInput");
+        if (pInput) pInput.value = "";
+        msg("");
+      }
+
+      function openLedger(customerId) {
+        var c = findCustomer(customerId);
+        if (!c) return;
+        activeLedgerCustomerId = customerId;
+        setViews("none", "none", "block");
+        renderLedger(customerId);
+      }
+
+      function renderLedger(customerId) {
+        var c = findCustomer(customerId);
+        if (!c) {
+          openMain();
+          return;
+        }
+        document.getElementById("ledgerTitle").textContent = "كشف حساب: " + c.name;
+        document.getElementById("ledgerSub").textContent =
+          "الهاتف: " + (c.phone || "غير مسجل") + " | الرصيد الحالي: " + c.balance;
+
+        var tbody = document.getElementById("ledgerRows");
+        tbody.innerHTML = "";
+
+        if (!Array.isArray(c.entries) || c.entries.length === 0) {
+          tbody.innerHTML = '<tr><td colspan="4" class="note">لا توجد مبالغ أو دفعات مسجلة لهذا الزبون.</td></tr>';
+          return;
+        }
+
+        for (var i = 0; i < c.entries.length; i++) {
+          var e = c.entries[i];
+          var tr = document.createElement("tr");
+
+          var tdType = document.createElement("td");
+          tdType.className = e.type === "add" ? "type-add" : "type-pay";
+          tdType.textContent = e.type === "add" ? "مبلغ مضاف (دين)" : "مبلغ مدفوع (دفعة)";
+
+          var tdAmt = document.createElement("td");
+          tdAmt.textContent = String(e.amount);
+
+          var tdNote = document.createElement("td");
+          tdNote.textContent = e.note || "-";
+
+          var tdDate = document.createElement("td");
+          tdDate.textContent = e.date || "-";
+
+          tr.appendChild(tdType);
+          tr.appendChild(tdAmt);
+          tr.appendChild(tdNote);
+          tr.appendChild(tdDate);
+          tbody.appendChild(tr);
+        }
+      }
+
+      function normalizePhone(rawPhone) {
+        var digits = String(rawPhone || "").replace(/\D/g, "");
+        if (!digits) return "";
+        if (digits.startsWith("00")) digits = digits.slice(2);
+        return digits;
+      }
+
+      function getCreditorLabel() {
+        var inputVal = (document.getElementById("creditorName").value || "").trim();
+        if (inputVal) {
+          data.creditorName = inputVal;
+        }
+        return (data.creditorName || "").trim() || "صاحب الحساب";
+      }
+
+      function buildStatementMessage(customer) {
+        var creditor = getCreditorLabel();
+        var lines = [
+          "الأخ العميل / " + customer.name,
+          "بلغت مديونيتكم لدينا / " + creditor + " " + customer.balance + " وهذا كشف حسابكم :"
+        ];
+
+        if (Array.isArray(customer.entries) && customer.entries.length > 0) {
+          for (var i = 0; i < customer.entries.length; i++) {
+            var e = customer.entries[i];
+            var kind = e.type === "add" ? "مبلغ مضاف (دين)" : "مبلغ مدفوع (دفعة)";
+            var line =
+              "- " + kind + ": " + e.amount +
+              " | البيان: " + (e.note || "-") +
+              " | التاريخ: " + (e.date || "-");
+            lines.push(line);
+          }
+        } else {
+          lines.push("- لا توجد حركات تفصيلية مسجلة.");
+        }
+
+        return lines.join("\n");
+      }
+
+      function sendWhatsApp(customer) {
+        var phone = normalizePhone(customer.phone);
+        if (!phone) {
+          alert("لم يتم تسجيل رقم اتصال صالح لهذا الزبون.");
+          return;
+        }
+        var text = encodeURIComponent(buildStatementMessage(customer));
+        window.open("https://wa.me/" + phone + "?text=" + text, "_blank");
+      }
+
+      function sendSms(customer) {
+        var phone = normalizePhone(customer.phone);
+        if (!phone) {
+          alert("لم يتم تسجيل رقم اتصال صالح لهذا الزبون.");
+          return;
+        }
+        var text = encodeURIComponent(buildStatementMessage(customer));
+        window.location.href = "sms:+" + phone + "?body=" + text;
+      }
+
+      document.getElementById("saveCreditorBtn").onclick = function () {
+        data.creditorName = (document.getElementById("creditorName").value || "").trim();
+        save();
+        alert("تم حفظ اسم صاحب الدين.");
+      };
+
+      document.getElementById("creditorName").onchange = function () {
+        data.creditorName = (document.getElementById("creditorName").value || "").trim();
+        save();
+      };
+
+      document.getElementById("skipBtn").onclick = function () {
+        openMain("الوضع: بدون قفل");
+      };
+
+      document.getElementById("unlockBtn").onclick = function () {
+        var p = document.getElementById("passInput").value || "";
+        if (p.length < 6) {
+          msg("أدخل 6 أحرف أو أرقام على الأقل، أو اضغط المتابعة بدون قفل.");
+          return;
+        }
+        var savedPass = safeGetStorage(PASS_KEY);
+
+        if (!savedPass) {
+          try {
+            safeSetStorage(PASS_KEY, btoa(unescape(encodeURIComponent(p))));
+          } catch (e) {}
+          openMain("الوضع: رمز المرور مفعّل");
+          return;
+        }
+
+        try {
+          if (savedPass === btoa(unescape(encodeURIComponent(p)))) {
+            openMain("الوضع: تم فتح القفل");
+          } else {
+            msg("رمز المرور غير صحيح.");
+          }
+        } catch (e) {
+          msg("تعذر التحقق من رمز المرور.");
+        }
+      };
+
+      document.getElementById("backLockBtn").onclick = openGate;
+      document.getElementById("backToMainBtn").onclick = function () {
+        openMain();
+      };
+
+      document.getElementById("ledgerWaBtn").onclick = function () {
+        var c = findCustomer(activeLedgerCustomerId);
+        if (c) sendWhatsApp(c);
+      };
+
+      document.getElementById("ledgerSmsBtn").onclick = function () {
+        var c = findCustomer(activeLedgerCustomerId);
+        if (c) sendSms(c);
+      };
+
+      document.getElementById("addCustBtn").onclick = function () {
+        var name = (document.getElementById("cName").value || "").trim();
+        var phone = (document.getElementById("cPhone").value || "").trim();
+        var bal = parseFloat(document.getElementById("cBal").value) || 0;
+        var note = (document.getElementById("cNote").value || "").trim();
+
+        if (!name) {
+          alert("اكتب اسم الزبون أولاً.");
+          return;
+        }
+
+        var entries = [];
+        var lastText = note ? note : (bal > 0 ? "رصيد افتتاحي (" + bal + ")" : "زبون جديد");
+
+        if (bal > 0) {
+          entries.unshift({
+            type: "add",
+            amount: bal,
+            note: note || "رصيد افتتاحي",
+            date: formatNow()
+          });
+        } else if (note) {
+          entries.unshift({
+            type: "add",
+            amount: 0,
+            note: note,
+            date: formatNow()
+          });
+        }
+
+        data.customers.unshift({
+          id: String(Date.now()) + "_" + Math.random().toString(36).slice(2, 5),
+          name: name,
+          phone: phone,
+          balance: bal,
+          lastNote: lastText,
+          entries: entries
+        });
+
+        document.getElementById("cName").value = "";
+        document.getElementById("cPhone").value = "";
+        document.getElementById("cBal").value = "";
+        document.getElementById("cNote").value = "";
+        save();
+      };
+
+      document.getElementById("addTxBtn").onclick = function () {
+        var id = document.getElementById("cSelect").value;
+        var type = document.getElementById("tType").value;
+        var amt = parseFloat(document.getElementById("tAmt").value);
+        var note = (document.getElementById("tNote").value || "").trim();
+
+        if (!id || !amt || amt <= 0) {
+          alert("اختر الزبون وأدخل مبلغاً أكبر من صفر.");
+          return;
+        }
+
+        var c = findCustomer(id);
+        if (!c) return;
+
+        c.balance = type === "add"
+          ? Number((c.balance + amt).toFixed(2))
+          : Number((c.balance - amt).toFixed(2));
+
+        var cleanNote = note || (type === "add" ? "إضافة دين" : "تسديد دفعة");
+        c.lastNote = cleanNote + " (" + amt + ")";
+        if (!Array.isArray(c.entries)) c.entries = [];
+        c.entries.unshift({
+          type: type,
+          amount: amt,
+          note: cleanNote,
+          date: formatNow()
+        });
+
+        document.getElementById("tAmt").value = "";
+        document.getElementById("tNote").value = "";
+        save();
+      };
+
+      document.getElementById("exportBtn").onclick = function () {
+        var blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement("a");
+        a.href = url;
+        a.download = "zakaria-app-backup.json";
+        a.click();
+        URL.revokeObjectURL(url);
+      };
+
+      document.getElementById("importBtn").onclick = function () {
+        document.getElementById("importFile").click();
+      };
+
+      document.getElementById("importFile").onchange = function (e) {
+        var file = e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          try {
+            var parsed = JSON.parse(ev.target.result);
+            if (!parsed || !Array.isArray(parsed.customers)) {
+              alert("ملف النسخة الاحتياطية غير صالح.");
+              return;
+            }
+            for (var i = 0; i < parsed.customers.length; i++) {
+              if (!Array.isArray(parsed.customers[i].entries)) {
+                parsed.customers[i].entries = [];
+              }
+            }
+            data = {
+              creditorName: String(parsed.creditorName || data.creditorName || ""),
+              customers: parsed.customers
+            };
+            save();
+            alert("تم استيراد البيانات بنجاح.");
+          } catch (err) {
+            alert("تعذر قراءة الملف.");
+          }
+          e.target.value = "";
+        };
+        reader.readAsText(file);
+      };
+
+      document.getElementById("searchInput").oninput = render;
+
+      function render() {
+        var total = 0;
+        for (var i = 0; i < data.customers.length; i++) {
+          total += Number(data.customers[i].balance) || 0;
+        }
+        document.getElementById("totalDebt").textContent = total.toFixed(2);
+        document.getElementById("custCount").textContent = String(data.customers.length);
+
+        var sel = document.getElementById("cSelect");
+        var prev = sel.value;
+        sel.innerHTML = '<option value="">اختر الزبون</option>';
+        for (var j = 0; j < data.customers.length; j++) {
+          var c = data.customers[j];
+          var opt = document.createElement("option");
+          opt.value = c.id;
+          opt.textContent = c.name + " (" + c.balance + ")";
+          sel.appendChild(opt);
+        }
+        sel.value = prev;
+
+        var q = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+        var filtered = [];
+        for (var n = 0; n < data.customers.length; n++) {
+          var item = data.customers[n];
+          var matchName = String(item.name || "").toLowerCase().indexOf(q) !== -1;
+          var matchPhone = String(item.phone || "").toLowerCase().indexOf(q) !== -1;
+          if (!q || matchName || matchPhone) filtered.push(item);
+        }
+
+        var list = document.getElementById("cList");
+        if (filtered.length === 0) {
+          list.innerHTML = '<div class="note">لا توجد نتائج مطابقة.</div>';
+          return;
+        }
+
+        list.innerHTML = "";
+        for (var k = 0; k < filtered.length; k++) {
+          (function (customer) {
+            var box = document.createElement("div");
+            box.className = "item";
+
+            var top = document.createElement("div");
+            top.className = "item-top";
+
+            var info = document.createElement("div");
+            info.innerHTML =
+              "<strong>" + customer.name + "</strong>" +
+              '<div class="note">الهاتف: ' + (customer.phone || "غير مسجل") + " | " + customer.lastNote + "</div>";
+
+            var bal = document.createElement("span");
+            bal.className = customer.balance > 0 ? "bal-debt" : "bal-clear";
+            bal.textContent = String(customer.balance);
+
+            top.appendChild(info);
+            top.appendChild(bal);
+
+            var actions = document.createElement("div");
+            actions.className = "item-actions";
+
+            var ledgerBtn = document.createElement("button");
+            ledgerBtn.type = "button";
+            ledgerBtn.className = "btn-ledger";
+            ledgerBtn.textContent = "كشف الحساب";
+            ledgerBtn.onclick = function () { openLedger(customer.id); };
+
+            var waBtn = document.createElement("button");
+            waBtn.type = "button";
+            waBtn.className = "btn-wa";
+            waBtn.textContent = "إرسال واتساب";
+            waBtn.onclick = function () { sendWhatsApp(customer); };
+
+            var smsBtn = document.createElement("button");
+            smsBtn.type = "button";
+            smsBtn.className = "btn-sms";
+            smsBtn.textContent = "إرسال SMS";
+            smsBtn.onclick = function () { sendSms(customer); };
+
+            var delBtn = document.createElement("button");
+            delBtn.type = "button";
+            delBtn.className = "btn-red";
+            delBtn.textContent = "حذف";
+            delBtn.onclick = function () {
+              var next = [];
+              for (var m = 0; m < data.customers.length; m++) {
+                if (data.customers[m].id !== customer.id) next.push(data.customers[m]);
+              }
+              data.customers = next;
+              save();
+            };
+
+            actions.appendChild(ledgerBtn);
+            actions.appendChild(waBtn);
+            actions.appendChild(smsBtn);
+            actions.appendChild(delBtn);
+
+            box.appendChild(top);
+            box.appendChild(actions);
+            list.appendChild(box);
+          })(filtered[k]);
+        }
+      }
+
+      try {
+        render();
+      } catch (e) {}
+    })();
+  </script>
+</body>
+</html>
