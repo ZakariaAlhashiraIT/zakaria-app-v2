@@ -28,7 +28,7 @@ jobs:
         run: |
           npm install
           mkdir -p www
-          cp index.html www/index.html
+          cp Zakaria-app.html www/index.html
           node -e '
             const fs = require("fs");
             const cfg = JSON.parse(fs.readFileSync("capacitor.config.json", "utf8"));
